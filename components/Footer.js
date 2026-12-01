@@ -9,7 +9,7 @@ export default function Footer() {
       <div className="pointer-events-none absolute -bottom-24 -left-20 h-64 w-64 rounded-full bg-lime-300/10 blur-3xl" />
 
       <div className="relative mx-auto flex w-full max-w-6xl flex-col gap-8 px-5 py-10 sm:px-8 md:flex-row md:items-start md:justify-between md:gap-10">
-        <div className="max-w-md">
+        <div id="about" className="max-w-md">
           <p className="text-xs uppercase tracking-[0.28em] text-emerald-200/80">Islamic Grip</p>
           <h3 className="mt-3 text-2xl font-bold leading-tight text-white sm:text-3xl">
             Grow with faith, one step at a time.
@@ -19,7 +19,7 @@ export default function Footer() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 md:min-w-[360px]">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 ">
           <div className="hidden sm:block">
             <p className="text-xs uppercase tracking-[0.22em] text-emerald-200/80">Quick Links</p>
             <ul className="mt-3 space-y-2 text-sm">
@@ -38,10 +38,20 @@ export default function Footer() {
                   Quran
                 </Link>
               </li>
+              <li>
+                <Link href="#about" className="no-underline transition hover:text-lime-200 hover:no-underline">
+                  About Us
+                </Link>
+              </li>
+              <li>
+                <Link href="#contact" className="no-underline transition hover:text-lime-200 hover:no-underline">
+                  Contact Us
+                </Link>
+              </li>
             </ul>
           </div>
 
-          <div>
+          <div id="contact">
             <p className="text-xs uppercase tracking-[0.22em] text-emerald-200/80">Connect</p>
             <a
               href="https://www.instagram.com/islamic.grip/"

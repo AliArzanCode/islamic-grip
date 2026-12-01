@@ -11,6 +11,7 @@ import ComingSoonCard from "@/components/Library";
 import Location from "@/components/Location";
 import { useRef } from "react";
 import QiblaCompass from "@/components/QiblaCompass";
+import TasbeehCounter from "@/components/TasbeehCounter";
 
 export default function HomePage() {
   const { status } = useSession();
@@ -21,7 +22,46 @@ export default function HomePage() {
   const [ayah, setAyah] = useState("");
   const [showLoginReminder, setShowLoginReminder] = useState(false);
   const ref = useRef(null);
+  const toolPanelRef = useRef(null);
   const [showQibla, setShowQibla] = useState(false);
+  const [showTasbeeh, setShowTasbeeh] = useState(false);
+
+  const openQibla = () => {
+    setShowQibla(true);
+    setShowTasbeeh(false);
+  };
+
+  const openTasbeeh = () => {
+    setShowQibla(false);
+    setShowTasbeeh(true);
+  };
+
+  const toggleQibla = () => {
+    if (showQibla) {
+      setShowQibla(false);
+    } else {
+      openQibla();
+    }
+  };
+
+  const toggleTasbeeh = () => {
+    if (showTasbeeh) {
+      setShowTasbeeh(false);
+    } else {
+      openTasbeeh();
+    }
+  };
+
+  useEffect(() => {
+    if (window.location.hash === "#qibla") openQibla();
+    if (window.location.hash === "#tasbeeh") openTasbeeh();
+  }, []);
+
+  useEffect(() => {
+    if (showQibla || showTasbeeh) {
+      toolPanelRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+  }, [showQibla, showTasbeeh]);
 
   const handleQuranOpen = (event) => {
     if (status !== "authenticated") {
@@ -78,7 +118,7 @@ export default function HomePage() {
         Please login first to see this section.
       </div>
 
-      <Navbar />
+      <Navbar onOpenQibla={toggleQibla} onOpenTasbeeh={toggleTasbeeh} />
       <div
         style={{
           backgroundImage: `url(${backgroundImages[bgIndex]})`,
@@ -160,19 +200,10 @@ export default function HomePage() {
       
       <Location />
 <ComingSoonCard />
-{!showQibla ? (
-        <button className="qibla-launch-btn" onClick={() => setShowQibla(true)}>
-          🕋 Find Qibla
-        </button>
-      ) : (
-        <>
-          <button className="qibla-launch-btn" onClick={() => setShowQibla(false)}>
-            ← Back
-          </button>
-
-          <QiblaCompass />
-        </>
-      )}
+<div ref={toolPanelRef} id={showQibla ? "qibla" : showTasbeeh ? "tasbeeh" : undefined}>
+  {showQibla ? <QiblaCompass /> : null}
+  {showTasbeeh ? <TasbeehCounter /> : null}
+</div>
     </>
   );
 }

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { signOut, useSession } from "next-auth/react";
 
-const Navbar = () => {
+const Navbar = ({ onOpenQibla, onOpenTasbeeh }) => {
   const { data: session } = useSession();
   const [isProfileOpen, setIsProfileOpen] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -58,16 +58,6 @@ const Navbar = () => {
 
         <ul className="hidden md:flex items-center gap-2 lg:gap-4">
           <li>
-            <Link href="#about" className="rounded-lg px-3 py-1.5 text-sm font-semibold hover:bg-green-600 hover:text-white">
-              About Us
-            </Link>
-          </li>
-          <li>
-            <a href="#contact" className="rounded-lg px-3 py-1.5 text-sm font-semibold hover:bg-green-600 hover:text-white">
-              Contact Us
-            </a>
-          </li>
-          <li>
            <Link href="/library" className="rounded-lg  px-3 py-1.5 text-sm font-semibold hover:bg-green-600 hover:text-white">
               Library
             </Link>
@@ -75,6 +65,34 @@ const Navbar = () => {
           <li>
             <Link href="/NamazTiming" className="rounded-lg  px-3 py-1.5 text-sm font-semibold hover:bg-green-600 hover:text-white">
               Namaz-timing
+            </Link>
+          </li>
+          <li>
+            <Link
+              href="/#qibla"
+              onClick={(event) => {
+                if (onOpenQibla) {
+                  event.preventDefault();
+                  onOpenQibla();
+                }
+              }}
+              className="rounded-lg px-3 py-1.5 text-sm font-semibold text-emerald-950 hover:bg-green-700 hover:text-white"
+            >
+              Find Qibla
+            </Link>
+          </li>
+          <li>
+            <Link
+              href="/#tasbeeh"
+              onClick={(event) => {
+                if (onOpenTasbeeh) {
+                  event.preventDefault();
+                  onOpenTasbeeh();
+                }
+              }}
+              className="rounded-lg px-3 py-1.5 text-sm font-semibold text-emerald-950 hover:bg-green-700 hover:text-white"
+            >
+              Tasbeeh
             </Link>
           </li>
         </ul>
@@ -170,24 +188,6 @@ const Navbar = () => {
         <ul className="mt-5 space-y-3">
           <li>
             <Link
-              href="#about"
-              onClick={() => setIsMenuOpen(false)}
-              className="block rounded-xl border border-white/15 px-4 py-3 text-lg font-semibold hover:bg-white/10"
-            >
-              About Us
-            </Link>
-          </li>
-          <li>
-            <a
-              href="#contact"
-              onClick={() => setIsMenuOpen(false)}
-              className="block rounded-xl border border-white/15 px-4 py-3 text-lg font-semibold hover:bg-white/10"
-            >
-              Contact Us
-            </a>
-          </li>
-          <li>
-            <Link
               href="/library"
               onClick={() => setIsMenuOpen(false)}
               className="block rounded-xl border border-white/15 px-4 py-3 text-lg font-semibold hover:bg-white/10"
@@ -202,6 +202,36 @@ const Navbar = () => {
               className="block rounded-xl border border-white/15 px-4 py-3 text-lg font-semibold hover:bg-white/10"
             >
               Namaz-timing
+            </Link>
+          </li>
+          <li>
+            <Link
+              href="/#qibla"
+              onClick={(event) => {
+                setIsMenuOpen(false);
+                if (onOpenQibla) {
+                  event.preventDefault();
+                  onOpenQibla();
+                }
+              }}
+              className="block rounded-xl px-4 py-3 text-lg font-semibold text-[#F8F1E5] border border-white/15 hover:bg-white/10"
+            >
+              Find Qibla
+            </Link>
+          </li>
+          <li>
+            <Link
+              href="/#tasbeeh"
+              onClick={(event) => {
+                setIsMenuOpen(false);
+                if (onOpenTasbeeh) {
+                  event.preventDefault();
+                  onOpenTasbeeh();
+                }
+              }}
+              className="block rounded-xl px-4 py-3 text-lg font-semibold text-[#F8F1E5]  border border-white/15 hover:bg-white/10"
+            >
+              Tasbeeh Counter
             </Link>
           </li>
           <li>
